@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pappy's Dogs - The Only Thing Hotter Than Otey's</title>
+    <meta name="description" content="Premium hot dogs outside Otey's Tavern, exclusively 10-11 p.m. Fri & Sat. The perfect late-night bite for Mountain Brook.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Pappy's Dogs - The Only Thing Hotter Than Otey's">
+    <meta property="og:description" content="Premium hot dogs outside Otey's Tavern, exclusively 10-11 p.m. Fri & Sat. The perfect late-night bite for Mountain Brook.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Pappy's Dogs - The Only Thing Hotter Than Otey's">
+    <meta name="twitter:description" content="Premium hot dogs outside Otey's Tavern, exclusively 10-11 p.m. Fri & Sat. The perfect late-night bite for Mountain Brook.">
+    <style>
+        :root {
+            --bg: #000;
+            --bg-elev: #111;
+            --text: #fff;
+            --muted: #C9C9C9;
+            --accent: #BA0C2F;
+            --accent-press: #9A0A26;
+            --ok: #23C552;
+            --warn: #FFC857;
+            --focus: #FFFFFF80;
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--accent);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--text);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .headline {
+            font-size: clamp(32px, 8vw, 44px);
+            font-weight: bold;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .subhead {
+            color: var(--muted);
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .countdown-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-elev);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+            font-size: 12px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ok);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-button {
+            width: 100%;
+            min-height: 56px;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 32px;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-press);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .tiles {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .tile {
+            background: var(--bg-elev);
+            padding: 16px;
+            border-radius: var(--radius);
+        }
+
+        .tile-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tile-content {
+            color: var(--muted);
+        }
+
+        .perks {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .perk {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .perk-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .faq {
+            margin-bottom: 32px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--bg-elev);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text);
+            padding: 16px 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .faq-answer {
+            padding: 0 0 16px 0;
+            color: var(--muted);
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .social {
+            margin-bottom: 16px;
+        }
+
+        .social a {
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .social a:hover {
+            color: var(--text);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-elev);
+            padding: 24px;
+            border-radius: var(--radius);
+            max-width: 320px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: var(--bg);
+            border: 2px solid var(--muted);
+            border-radius: var(--radius);
+            margin: 16px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--muted);
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Focus states */
+        button:focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+            
+            .headline {
+                font-size: clamp(28px, 8vw, 40px);
+            }
+            
+            .subhead {
+                font-size: 14px;
+            }
+            
+            .cta-button {
+                font-size: 16px;
+                padding: 14px 18px;
+            }
+            
+            .tiles {
+                gap: 12px;
+            }
+            
+            .tile {
+                padding: 14px;
+            }
+            
+            .footer .perks {
+                gap: 16px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer .perk {
+                font-size: 13px;
+            }
+            
+            .menu-section, .tabs-section {
+                padding: 24px 16px;
+                margin: 24px 0;
+            }
+            
+            .tab-nav {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .tab-button {
+                padding: 10px 12px;
+                font-size: 14px;
+                border-radius: 8px;
+            }
+            
+            .faq-question {
+                font-size: 15px;
+                padding: 14px 0;
+            }
+            
+            .faq-answer {
+                font-size: 14px;
+            }
+            
+            .status-stamp {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .countdown-chip {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 12px;
+            }
+            
+            .headline {
+                font-size: clamp(24px, 7vw, 36px);
+            }
+            
+            .logo {
+                margin-bottom: 24px;
+            }
+            
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .countdown-chip {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+            
+            .cta-button {
+                font-size: 15px;
+                padding: 12px 16px;
+            }
+            
+            .tab-button {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            
+            .menu-section, .tabs-section {
+                padding: 20px 12px;
+                margin: 20px 0;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .tab-button {
+                min-height: 44px;
+                padding: 12px 16px;
+            }
+            
+            .cta-button {
+                min-height: 48px;
+            }
+            
+            .faq-question {
+                min-height: 44px;
+                padding: 12px 0;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .live-dot {
+                animation: none;
+            }
+            .cta-button:active {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="IMG_6814.jpg" alt="Pappy's Dogs Logo" style="width: 64px; height: 64px; border-radius: var(--radius); object-fit: cover;">
+            </div>
+            <div class="logo-text">Pappy's Dogs</div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="headline">The Only Thing Hotter Than Otey's</h1>
+        <p class="subhead">Premium hot dogs outside Otey's, exclusively 10-11 p.m. Fri & Sat. The perfect late-night bite for Mountain Brook.</p>
+
+        <!-- Status Stamp -->
+        <div class="status-stamp" id="statusStamp" style="
+            position: relative;
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(186, 12, 47, 0.3);
+            transform: rotate(-2deg);
+            border: 2px solid var(--accent-press);
+        ">
+            <span id="statusText">CLOSED</span>
+            <div style="
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                border: 1px dashed var(--accent-press);
+                border-radius: 4px;
+                opacity: 0.3;
+            "></div>
+        </div>
+
+        <!-- Countdown Chip -->
+        <div class="countdown-chip" id="countdown">
+            <div class="live-dot" id="liveDot" style="display: none;"></div>
+            <span id="countdownText">Next: Fri 10:00 PM</span>
+        </div>
+
+        <!-- CTA Button -->
+        <button class="cta-button" id="ctaButton" onclick="openMaps()">COME GET YOUR DOG</button>
+        
+        <!-- Fun Tagline -->
+        <div style="text-align: center; margin: 24px 0; font-size: 18px; font-weight: 600; color: var(--accent);">
+            Let's grub, Mountain Brook!
+        </div>
+
+        <!-- What's on the Grill -->
+        <div class="menu-section" style="background: var(--bg-elev); padding: 32px 20px; border-radius: var(--radius); margin: 32px 0; text-align: center;">
+            <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 24px; color: var(--text);">What's on the Grill</h2>
+            <div style="display: grid; gap: 16px;">
+                <div style="background: var(--bg); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--accent); font-size: 18px; font-weight: bold; margin-bottom: 8px;">The Classic</h3>
+                    <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">Juicy all-beef frank with all the fixings</p>
+                    <p style="color: var(--text); font-weight: bold; font-size: 16px;">$5</p>
+                </div>
+                <div style="background: var(--bg); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--accent); font-size: 18px; font-weight: bold; margin-bottom: 8px;">The Mountain Brook</h3>
+                    <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">Loaded with chili, cheese, and jalapeños</p>
+                    <p style="color: var(--text); font-weight: bold; font-size: 16px;">$6</p>
+                </div>
+                <div style="background: var(--bg); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--accent); font-size: 18px; font-weight: bold; margin-bottom: 8px;">The Late Night</h3>
+                    <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">Spicy kick for the adventurous</p>
+                    <p style="color: var(--text); font-weight: bold; font-size: 16px;">$6</p>
+                </div>
+                <div style="background: var(--bg); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--accent); font-size: 18px; font-weight: bold; margin-bottom: 8px;">The Otey's Special</h3>
+                    <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">Our signature creation - changes weekly</p>
+                    <p style="color: var(--text); font-weight: bold; font-size: 16px;">$7</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tiles -->
+        <div class="tiles">
+            <div class="tile">
+                <div class="tile-title">Location</div>
+                <div class="tile-content">Outside Otey's Tavern - 224 Country Club Park (Open in Maps)</div>
+            </div>
+            <div class="tile">
+                <div class="tile-title">The Deal</div>
+                <div class="tile-content">First come, first served. When we're out, we're out - no exceptions!</div>
+            </div>
+        </div>
+
+
+        <!-- Tabs Section -->
+        <div class="tabs-section" style="background: var(--bg-elev); padding: 32px 20px; border-radius: var(--radius); margin: 32px 0;">
+            <!-- Tab Navigation -->
+            <div class="tab-nav" style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--bg);">
+                <button class="tab-button active" onclick="showTab('about')" style="
+                    flex: 1;
+                    padding: 12px 16px;
+                    background: var(--accent);
+                    color: var(--text);
+                    border: none;
+                    border-radius: 8px 8px 0 0;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                ">About</button>
+                <button class="tab-button" onclick="showTab('testimonials')" style="
+                    flex: 1;
+                    padding: 12px 16px;
+                    background: var(--bg);
+                    color: var(--muted);
+                    border: none;
+                    border-radius: 8px 8px 0 0;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                ">Reviews</button>
+                <button class="tab-button" onclick="showTab('faq')" style="
+                    flex: 1;
+                    padding: 12px 16px;
+                    background: var(--bg);
+                    color: var(--muted);
+                    border: none;
+                    border-radius: 8px 8px 0 0;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                ">FAQ</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- About Tab -->
+                <div id="about-tab" class="tab-panel active" style="display: block;">
+                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 16px; color: var(--text); text-align: center;">Meet Pappy's Dogs</h2>
+                    <p style="color: var(--muted); line-height: 1.6; margin-bottom: 16px; text-align: center;">
+                        We're Ash Perry (Samford alum) and Dylan Wright (UAB alum) — brother-in-laws turned hot dog slingers. The idea for Pappy's Dogs sparked when we realized the late-night munchies didn't have many options once Otey's kitchen closed. So, we decided to change that.
+                    </p>
+                    <p style="color: var(--muted); line-height: 1.6; margin-bottom: 16px; text-align: center;">
+                        From 10 to 11 most weekends, we're out serving up exclusive hot dogs to satisfy those midnight cravings. Our mission? To keep the Mountain Brook community fed, happy, and a little less hungry when it matters most.
+                    </p>
+                    <p style="color: var(--muted); line-height: 1.6; margin-bottom: 16px; text-align: center;">
+                        Want to know where we'll be next? Keep an eye on our website for the latest location updates — you don't want to miss it. And if you're lucky, you might even get to meet the real star of the show: Pappy himself.
+                    </p>
+                    <p style="color: var(--muted); line-height: 1.6; text-align: center;">
+                        Because at Pappy's Dogs, it's not just about the hot dogs…it's about good food, good people, and late-night memories worth making.
+                    </p>
+                </div>
+
+                <!-- Testimonials Tab -->
+                <div id="testimonials-tab" class="tab-panel" style="display: none;">
+                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 24px; color: var(--text); text-align: center;">What People Are Saying</h2>
+                    <div style="display: grid; gap: 20px;">
+                        <div style="background: var(--bg); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                            <p style="color: var(--muted); font-style: italic; margin-bottom: 12px;">
+                                "Best hot dog I've had in Birmingham! The Mountain Brook is absolutely incredible. Worth the wait every time!"
+                            </p>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 14px;">- Sarah M., Mountain Brook</p>
+                        </div>
+                        <div style="background: var(--bg); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                            <p style="color: var(--muted); font-style: italic; margin-bottom: 12px;">
+                                "Pappy's Dogs has become our Friday night tradition. The Late Night special never disappoints!"
+                            </p>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 14px;">- Mike & Jessica, Otey's Regulars</p>
+                        </div>
+                        <div style="background: var(--bg); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent);">
+                            <p style="color: var(--muted); font-style: italic; margin-bottom: 12px;">
+                                "Finally, a hot dog that's worth the hype! Fresh, delicious, and the team is so friendly. Can't wait to come back!"
+                            </p>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 14px;">- David L., Birmingham</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Tab -->
+                <div id="faq-tab" class="tab-panel" style="display: none;">
+                    <div class="faq">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                Payment Options
+                                <span>+</span>
+                            </button>
+                            <div class="faq-answer">
+                                We accept Venmo payments (scan our QR code) or cash. Simple and convenient for our late-night crowd.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                What's on the menu?
+                                <span>+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <strong>The Classic</strong> - Juicy all-beef frank nestled in a fresh-baked bun, topped with tangy mustard, sweet ketchup, crisp onions, and zesty relish. A perfect bite every time.<br><br>
+                                <strong>The Mountain Brook</strong> - Our loaded masterpiece! Premium beef frank piled high with slow-simmered chili, melted sharp cheddar, diced onions, and a sprinkle of jalapeños for that perfect kick.<br><br>
+                                <strong>The Late Night</strong> - For the bold and adventurous! Spicy beef frank with our signature hot sauce, pepper jack cheese, and a medley of peppers that'll wake up your taste buds.<br><br>
+                                <strong>The Otey's Special</strong> - Our signature creation! A secret blend of toppings that changes weekly. Ask about this week's special when you order - it's always a surprise worth trying!
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                What if you run out?
+                                <span>+</span>
+                            </button>
+                            <div class="faq-answer">
+                                That's the beauty of it! We make fresh batches, and when they're gone, they're gone. First come, first served - no holds, no exceptions. Get here early if you want to guarantee your dog!
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                Loyalty Program
+                                <span>+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Buy 5 hot dogs, get your 6th free. Ask about our loyalty program when you order - we appreciate our regular customers.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <!-- Perks -->
+            <div class="perks" style="display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center;">
+                <div class="perk" style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
+                    <svg class="perk-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>Convenient location</span>
+                </div>
+                <div class="perk" style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
+                    <svg class="perk-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                        <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                    </svg>
+                    <span>Quick service</span>
+                </div>
+                <div class="perk" style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
+                    <svg class="perk-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                        <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                    </svg>
+                    <span>Venmo & Cash accepted</span>
+                </div>
+            </div>
+            
+            <div class="social">
+                <a href="#">@pappysdogs</a>
+                <a href="#">@pappysdogs_mb</a>
+            </div>
+            <p>&copy; 2025 Pappy's Dogs</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title">Place Your Order</h2>
+            <div class="qr-placeholder">
+                Venmo QR Code
+            </div>
+            <div class="payment-options">
+                <button class="payment-option" onclick="selectPayment('venmo')">Venmo</button>
+                <button class="payment-option" onclick="selectPayment('cash')">Cash</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown functionality
+        function updateCountdown() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            
+            // Check if it's Friday (5) or Saturday (6) between 10-11 PM
+            const isOpen = (day === 5 || day === 6) && hour >= 22 && hour < 23;
+            
+            const countdownElement = document.getElementById('countdownText');
+            const liveDot = document.getElementById('liveDot');
+            const statusStamp = document.getElementById('statusStamp');
+            const statusText = document.getElementById('statusText');
+            
+            if (isOpen) {
+                countdownElement.textContent = 'LIVE NOW';
+                liveDot.style.display = 'block';
+                statusText.textContent = 'OPEN NOW';
+                statusStamp.style.background = 'var(--ok)';
+                statusStamp.style.borderColor = '#1a9a3a';
+            } else {
+                statusText.textContent = 'CLOSED';
+                statusStamp.style.background = 'var(--accent)';
+                statusStamp.style.borderColor = 'var(--accent-press)';
+                // Calculate next Friday/Saturday at 10 PM
+                let nextOpen = new Date();
+                nextOpen.setHours(22, 0, 0, 0);
+                
+                if (day < 5) { // Before Friday
+                    nextOpen.setDate(now.getDate() + (5 - day));
+                } else if (day === 5) { // Friday
+                    if (hour < 22) {
+                        // Today at 10 PM
+                        nextOpen = new Date(now);
+                        nextOpen.setHours(22, 0, 0, 0);
+                    } else {
+                        // Tomorrow (Saturday)
+                        nextOpen.setDate(now.getDate() + 1);
+                    }
+                } else if (day === 6) { // Saturday
+                    if (hour < 22) {
+                        // Today at 10 PM
+                        nextOpen = new Date(now);
+                        nextOpen.setHours(22, 0, 0, 0);
+                    } else {
+                        // Next Friday
+                        nextOpen.setDate(now.getDate() + (5 + 7 - day));
+                    }
+                } else { // Sunday or later
+                    nextOpen.setDate(now.getDate() + (5 + 7 - day));
+                }
+                
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayName = days[nextOpen.getDay()];
+                countdownElement.textContent = `Next: ${dayName} 10:00 PM`;
+                liveDot.style.display = 'none';
+            }
+        }
+
+        // Modal functionality
+        function openModal() {
+            document.getElementById('paymentModal').classList.add('active');
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        function selectPayment(method) {
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+            alert(`Selected ${method} payment. Thank you!`);
+            closeModal();
+        }
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.style.display = 'none';
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.style.background = 'var(--bg)';
+                button.style.color = 'var(--muted)';
+            });
+            
+            // Show selected tab panel
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            
+            // Add active class to clicked button
+            event.target.style.background = 'var(--accent)';
+            event.target.style.color = 'var(--text)';
+        }
+
+        // FAQ functionality
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.faq-question span').forEach(span => {
+                span.textContent = '+';
+            });
+            
+            // Toggle current item
+            if (!isActive) {
+                answer.classList.add('active');
+                button.querySelector('span').textContent = '−';
+            }
+        }
+
+        // Open Google Maps to Otey's location
+        function openMaps() {
+            const address = "224 Country Club Park, Mountain Brook, AL 35213";
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+            window.open(mapsUrl, '_blank');
+            
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // Update every minute
+
+        // Focus trap for modal
+        function trapFocus(element) {
+            const focusableElements = element.querySelectorAll(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            element.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    if (e.shiftKey) {
+                        if (document.activeElement === firstElement) {
+                            lastElement.focus();
+                            e.preventDefault();
+                        }
+                    } else {
+                        if (document.activeElement === lastElement) {
+                            firstElement.focus();
+                            e.preventDefault();
+                        }
+                    }
+                }
+            });
+        }
+
+        // Apply focus trap when modal opens
+        document.getElementById('paymentModal').addEventListener('click', function() {
+            if (this.classList.contains('active')) {
+                trapFocus(this);
+            }
+        });
+    </script>
+</body>
+</html>
